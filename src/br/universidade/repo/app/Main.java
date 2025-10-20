@@ -14,16 +14,13 @@ public class Main {
         System.out.println("=".repeat(60));
         System.out.println();
         
-        // Instanciar os repositórios
         Repositorio repositorioAlunos = new RepositorioAlunoArray();
         Repositorio repositorioLivros = new RepositorioLivroArray();
         
-        // TESTES COM ALUNOS
         testarRepositorioAlunos(repositorioAlunos);
         
         System.out.println("\n" + "=".repeat(60) + "\n");
         
-        // TESTES COM LIVROS
         testarRepositorioLivros(repositorioLivros);
         
         System.out.println("\n" + "=".repeat(60));
@@ -36,7 +33,6 @@ public class Main {
         System.out.println();
         
         try {
-            // 1. ADICIONAR alunos
             System.out.println("--- [1] ADICIONANDO ALUNOS ---");
             Aluno aluno1 = new Aluno("João Silva", "2024001", "Engenharia de Software");
             Aluno aluno2 = new Aluno("Maria Santos", "2024002", "Ciência da Computação");
@@ -51,7 +47,6 @@ public class Main {
             repo.adicionar(aluno3);
             System.out.println("✓ Aluno adicionado: " + aluno3.getNome() + " - " + aluno3.getMatricula());
             
-            // 2. LISTAR alunos
             System.out.println("\n--- [2] LISTANDO TODOS OS ALUNOS ---");
             Object[] alunos = repo.listar();
             if (alunos.length == 0) {
@@ -62,14 +57,12 @@ public class Main {
                 }
             }
             
-            // 3. BUSCAR aluno específico
             System.out.println("\n--- [3] BUSCANDO ALUNO POR MATRÍCULA ---");
             String matriculaBusca = "2024002";
             Object alunoEncontrado = repo.buscar(matriculaBusca);
             System.out.println("✓ Aluno encontrado com matrícula '" + matriculaBusca + "':");
             System.out.println("  " + alunoEncontrado);
             
-            // 4. REMOVER aluno
             System.out.println("\n--- [4] REMOVENDO ALUNO ---");
             String matriculaRemover = "2024002";
             repo.remover(matriculaRemover);
@@ -86,7 +79,6 @@ public class Main {
                 }
             }
             
-            // 6. TESTE DE EXCEÇÃO: Tentar adicionar aluno duplicado
             System.out.println("\n--- [6] TESTANDO VALIDAÇÃO (MATRÍCULA DUPLICADA) ---");
             try {
                 Aluno alunoDuplicado = new Aluno("João Clone", "2024001", "Engenharia");
@@ -96,7 +88,6 @@ public class Main {
                 System.out.println("✓ Validação funcionou: " + e.getMessage());
             }
             
-            // 7. TESTE DE EXCEÇÃO: Buscar aluno inexistente
             System.out.println("\n--- [7] TESTANDO BUSCA DE ALUNO INEXISTENTE ---");
             try {
                 repo.buscar("9999999");
@@ -115,7 +106,6 @@ public class Main {
         System.out.println();
         
         try {
-            // 1. ADICIONAR livros
             System.out.println("--- [1] ADICIONANDO LIVROS ---");
             Livro livro1 = new Livro("Clean Code", "Robert C. Martin", "978-0132350884");
             Livro livro2 = new Livro("Design Patterns", "Gang of Four", "978-0201633610");
@@ -130,7 +120,6 @@ public class Main {
             repo.adicionar(livro3);
             System.out.println("✓ Livro adicionado: " + livro3.getTitulo() + " - " + livro3.getAutor());
             
-            // 2. LISTAR livros
             System.out.println("\n--- [2] LISTANDO TODOS OS LIVROS ---");
             Object[] livros = repo.listar();
             if (livros.length == 0) {
@@ -141,14 +130,12 @@ public class Main {
                 }
             }
             
-            // 3. BUSCAR livro específico
             System.out.println("\n--- [3] BUSCANDO LIVRO POR TÍTULO ---");
             String tituloBusca = "Design Patterns";
             Object livroEncontrado = repo.buscar(tituloBusca);
             System.out.println("✓ Livro encontrado com título '" + tituloBusca + "':");
             System.out.println("  " + livroEncontrado);
             
-            // 4. REMOVER livro
             System.out.println("\n--- [4] REMOVENDO LIVRO ---");
             String tituloRemover = "Design Patterns";
             repo.remover(tituloRemover);
@@ -165,7 +152,6 @@ public class Main {
                 }
             }
             
-            // 6. TESTE DE EXCEÇÃO: Tentar adicionar livro duplicado
             System.out.println("\n--- [6] TESTANDO VALIDAÇÃO (TÍTULO DUPLICADO) ---");
             try {
                 Livro livroDuplicado = new Livro("Clean Code", "Outro Autor", "978-1111111111");
@@ -175,7 +161,6 @@ public class Main {
                 System.out.println("✓ Validação funcionou: " + e.getMessage());
             }
             
-            // 7. TESTE DE EXCEÇÃO: Buscar livro inexistente
             System.out.println("\n--- [7] TESTANDO BUSCA DE LIVRO INEXISTENTE ---");
             try {
                 repo.buscar("Livro Imaginário");

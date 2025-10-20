@@ -28,7 +28,6 @@ public class RepositorioAlunoArray implements Repositorio {
             throw new NegocioException("Matrícula não pode ser vazia");
         }
         
-        // Verificar se já existe aluno com a mesma matrícula
         for (int i = 0; i < tamanho; i++) {
             if (alunos[i].getMatricula().equals(aluno.getMatricula())) {
                 throw new NegocioException("Já existe um aluno com a matrícula: " + aluno.getMatricula());
@@ -51,7 +50,6 @@ public class RepositorioAlunoArray implements Repositorio {
         
         for (int i = 0; i < tamanho; i++) {
             if (alunos[i].getMatricula().equals(chave)) {
-                // Deslocar elementos para a esquerda
                 for (int j = i; j < tamanho - 1; j++) {
                     alunos[j] = alunos[j + 1];
                 }

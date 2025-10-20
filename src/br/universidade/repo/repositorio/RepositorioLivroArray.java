@@ -28,7 +28,6 @@ public class RepositorioLivroArray implements Repositorio {
             throw new NegocioException("Título não pode ser vazio");
         }
         
-        // Verificar se já existe livro com o mesmo título
         for (int i = 0; i < tamanho; i++) {
             if (livros[i].getTitulo().equals(livro.getTitulo())) {
                 throw new NegocioException("Já existe um livro com o título: " + livro.getTitulo());
@@ -51,7 +50,6 @@ public class RepositorioLivroArray implements Repositorio {
         
         for (int i = 0; i < tamanho; i++) {
             if (livros[i].getTitulo().equals(chave)) {
-                // Deslocar elementos para a esquerda
                 for (int j = i; j < tamanho - 1; j++) {
                     livros[j] = livros[j + 1];
                 }
